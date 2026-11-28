@@ -1,6 +1,6 @@
 from .cleaning import require_str
 from ..registry import register_step
-
+from .tokenizer import word_tokenize
 
 VOWELS = {"a", "o", "e", "i", "u"}
 
@@ -161,9 +161,7 @@ def step5b(word: str) -> str:
     return word
 
 
-@register_step("stem")
-@require_str
-def stem(word: str) -> str:
+def _stem_word(word: str) -> str:
     word = word.lower()
     if len(word) <= 2:
         return word
@@ -174,7 +172,21 @@ def stem(word: str) -> str:
 
     return word
 
+@register_step("stem")
+@require_str
+def stem(text: str) -> str:
+    """Reduce every word in the text to its Porter stem.
 
-if __name__ == "__main__":
-    
-    print(stem("ponies"))
+    Args:
+        text: the raw input text.
+
+    Returns:
+        The stemmed words, joined by single spaces.
+
+    Example:
+        >>> stem("the cats are running")
+        'the cat are run'
+    """
+
+    return " ".join(_stem_word(word) for word in word_tokenize(text))
+

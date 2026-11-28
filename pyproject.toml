@@ -1,11 +1,26 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pytextprep"
-version = "0.1.0"
+name = "pytextprep-mohamedsamir"
+version = "0.1.1"
+description = "Pure Python text cleaning for NLP: cleaning steps, tokenizers, Porter stemmer, Arabic and Franco support, and a Pipeline."
+readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mohamed Samir" }]
+dependencies = []
+keywords = ["nlp", "text-cleaning", "preprocessing", "arabic", "tokenizer"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://github.com/YOUR_USERNAME/pytextprep"
 
 [tool.setuptools.packages.find]
 include = ["pytextprep*"]

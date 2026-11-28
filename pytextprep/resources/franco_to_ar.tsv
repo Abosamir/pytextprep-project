@@ -1,0 +1,53 @@
+# franco	arabic
+# Longest key wins, so digraphs must stay above single letters.
+# Single vowels carry their long or word initial value here. The vowels policy
+# in franco.py decides whether a non initial single vowel is written at all.
+3'	غ
+7'	غ
+6'	ظ
+9'	ض
+s'	ص
+sh	ش
+kh	خ
+th	ث
+dh	ذ
+gh	غ
+ch	تش
+aa	ا
+ee	ي
+ii	ي
+oo	و
+ou	و
+uu	و
+2	ء
+3	ع
+5	خ
+6	ط
+7	ح
+8	ق
+9	ص
+a	ا
+b	ب
+c	ك
+d	د
+e	ا
+f	ف
+g	ج
+h	ه
+i	ي
+j	ج
+k	ك
+l	ل
+m	م
+n	ن
+o	و
+p	ب
+q	ق
+r	ر
+s	س
+t	ت
+u	و
+v	ف
+w	و
+y	ي
+z	ز

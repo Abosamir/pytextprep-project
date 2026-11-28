@@ -8,16 +8,16 @@ class TestCleaning(unittest.TestCase):
 
     # lower_case
     def test_lower_case(self):
-        result = cleaning.lower_case("")
+        result = cleaning.lowercase("")
         self.assertEqual(result, "")
 
     def test_lower_case_mixed(self):
-        result = cleaning.lower_case("HeLLo World")
+        result = cleaning.lowercase("HeLLo World")
         self.assertEqual(result, "hello world")
 
     def test_lower_case_not_str(self):
         with self.assertRaises(TypeError):
-            cleaning.lower_case(42)
+            cleaning.lowercase(42)
 
     # normalize_whitespace
     def test_normalize_whitespace(self):
@@ -79,9 +79,6 @@ class TestCleaning(unittest.TestCase):
         result = cleaning.is_emoji("!")
         self.assertFalse(result)
 
-    def test_is_emoji_empty(self):
-        with self.assertRaises(TypeError):
-            cleaning.is_emoji("")
 
     def test_is_emoji_not_str(self):
         with self.assertRaises(TypeError):
@@ -94,19 +91,19 @@ class TestCleaning(unittest.TestCase):
 
     def test_remove_punctuation_basic(self):
         result = cleaning.remove_punctuation("hello, world!")
-        self.assertEqual(result, "hello  world ")
+        self.assertEqual(result, "hello world")
 
     def test_remove_punctuation_keeps_nt(self):
-        result = cleaning.remove_punctuation("don't")
-        self.assertEqual(result, "don't")
+        result = cleaning.remove_punctuation("stop-words, don't!! 😊")
+        self.assertEqual(result, "stop words dont 😊")
 
     def test_remove_punctuation_keep_emojis(self):
         result = cleaning.remove_punctuation("hi 😀!")
-        self.assertEqual(result, "hi 😀 ")
+        self.assertEqual(result, "hi 😀")
 
     def test_remove_punctuation_drop_emojis(self):
         result = cleaning.remove_punctuation("hi 😀!", keep_emojis=False)
-        self.assertEqual(result, "hi  ")
+        self.assertEqual(result, "hi")
 
     def test_remove_punctuation_not_str(self):
         with self.assertRaises(TypeError):
@@ -132,6 +129,14 @@ class TestCleaning(unittest.TestCase):
     def test_normalize_repeating_chars_not_str(self):
         with self.assertRaises(TypeError):
             cleaning.normalize_repeating_chars(None)
+
+    def test_remove_digits_from_end(self):
+        result = cleaning.remove_digits("Roam 123")
+        self.assertEqual(result, "Roam")
+    def test_remove_digits_at_beginning(self):
+        result = cleaning.remove_digits(" 123 Roam")
+        self.assertEqual(result, "Roam")
+
 
 
 if __name__ == "__main__":

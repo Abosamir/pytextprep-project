@@ -1,7 +1,7 @@
 from .cleaning import require_str
 from .tokenizer import word_tokenize
+from ..registry import register_step 
 from importlib.resources import files
-from pytextprep.registry import register_step
 
 STOPWORDS = set(
     files("pytextprep.resources")
@@ -20,7 +20,7 @@ for line in text.splitlines():
     CONTRACTIONS[short] = full
 
 
-@register_step("remove_stopwords", params={"custom_words", "extra_only"})
+@register_step("remove_stopwords")
 @require_str
 def remove_stopwords(text: str, custom_words=None, extra_only=False) -> str:
     """Remove stop words from a raw text with considering the custom words
@@ -72,12 +72,10 @@ def expand_contractions(text: str) -> str:
     result_str = ""
 
     for word in text.split():
+        if "\u2019" in word:
+            word = word.replace("\u2019", "'")
         if word in CONTRACTIONS:
             result_str += CONTRACTIONS[word] + " "
         else:
             result_str += word + " "
     return result_str[:-1]
-
-if __name__ == "__main__":
-
-    print(remove_stopwords("THE end"))

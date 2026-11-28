@@ -21,7 +21,7 @@ def word_tokenize(text: str) -> list[str]:
     Returns:
         list[str]: list of tokenized words
     """
-    return re.findall(GET_TOKENS, text)
+    return re.findall(GET_TOKENS, text) if text else []
 
 @require_str
 def sent_tokenize(text: str) -> list[str]:
@@ -40,11 +40,3 @@ def sent_tokenize(text: str) -> list[str]:
         tokenized_words.append(word)
 
     return tokenized_words
-
-
-
-
-if __name__ == "__main__":
-
-
-    pass

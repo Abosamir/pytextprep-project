@@ -1,12 +1,13 @@
 from .cleaning import (
     require_str,
-    lower_case,
+    lowercase,
     normalize_whitespace,
     remove_urls,
     remove_emails,
     is_emoji,
     remove_punctuation,
     normalize_repeating_chars,
+    remove_digits
 )
 
 from .filtering import (
@@ -14,10 +15,15 @@ from .filtering import (
     expand_contractions,
 )
 
+from .franco import (
+    franco_to_arabic,
+    arabic_to_franco
+)
+
 from .tokenizer import (
     word_tokenize,
     sent_tokenize,
 )
 
-from . import arabic
-from . import stemming
+from .stemming import stem
+from .arabic import normalize_arabic
