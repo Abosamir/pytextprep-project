@@ -20,7 +20,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/YOUR_USERNAME/pytextprep"
+Homepage = "https://github.com/Abosamir/pytextprep-project"
 
 [tool.setuptools.packages.find]
 include = ["pytextprep*"]

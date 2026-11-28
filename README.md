@@ -31,7 +31,7 @@ import pytextprep
 Or, for development, clone the repository and install it in editable mode:
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Abosamir/pytextprep-project
 cd pytextprep-project
 pip install -e .
 ```
