@@ -222,26 +222,6 @@ All functions take a `str` as the first argument. Any other type raises `TypeErr
 
 `word_tokenize`, `sent_tokenize` and `is_emoji` return lists or booleans, so they are plain functions and not pipeline steps. Use `transform(text, return_tokens=True)` to get tokens from a pipeline.
 
-## Group 3 features chosen, and why
-
-* **Porter stemmer (`stem`)**: the original 1980 algorithm, steps 1a to 5b, written from Martin Porter's description. It is the largest feature in the brief and the classic way to collapse word forms (`running` → `run`, `connected` → `connect`).
-* **Arabic normalization (`normalize_arabic`)**: removes tashkeel and tatweel, unifies alef forms (`أ إ آ` → `ا`), maps `ى` → `ي`, and optionally `ة` → `ه`. Arabic is the main language of the target users, and the same word is written many ways.
-* **Franco Arabic transliteration (`franco_to_arabic`, `arabic_to_franco`)**: an extra feature of my own. Franco (Arabizi) is Arabic written in Latin letters and digits (`3` = ع, `7` = ح, `5` = خ). It is how most Egyptians type on phones, so any social media dataset meets it. Franco to Arabic first looks words up in a shipped lexicon, then falls back to letter by letter transliteration. It is tested against a gold file in `tests/data/franco_gold.tsv`.
-
-Optional group 1 extras: `remove_digits` and the `is_emoji` helper.
-
-## Known limitations
-
-* **English first tokenizer.** `word_tokenize` only matches ASCII letters and digits. Accented letters are dropped (`café` → `caf`), and Arabic words are dropped entirely. Steps that tokenize internally (`remove_stopwords`, `stem`) therefore remove Arabic text. Use `normalize_arabic` and `remove_punctuation` for Arabic, not the token based steps.
-* **ASCII punctuation only.** `remove_punctuation` removes the characters in `string.punctuation`. Unicode marks such as `—`, `«»`, `€` and Arabic `؟ ، ؛` are kept.
-* **Repeated characters.** `normalize_repeating_chars` shortens any character repeated 3+ times, not only letters, so `"1000"` becomes `"10"`.
-* **Contractions next to punctuation.** `expand_contractions` splits on spaces, so `"I'm,"` (comma attached) is not expanded. Run it before `remove_punctuation` and expect misses on tokens with punctuation stuck to them.
-* **Emails.** `remove_emails` also removes punctuation directly after the address (`"a@b.com, ok"` → `"ok"`).
-* **Stopwords.** `custom_words` is compared in lowercase against the text, so pass custom words in lowercase.
-* **`normalize_arabic`** maps `ة` → `ه` by default. Pass `taa_marbuta=False` to keep `ة`.
-* **Franco to Arabic is a best guess** for words not in the lexicon, because Franco writes short vowels that Arabic does not, and regional conventions differ.
-* **Sentence splitting** is rule based. It does not split after `Dr.`, `Mr.`, `Mrs.`, `Ms.`, `e.g.`, `i.e.`, `etc.` or inside numbers like `3.14`, but other abbreviations will cause a split.
-
 ## License
 
 MIT. See `LICENSE`.
