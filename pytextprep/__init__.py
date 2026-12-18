@@ -22,5 +22,4 @@ from .steps import (
     remove_digits,
     franco_to_arabic,
     arabic_to_franco,
-    suggest_franco,
 )

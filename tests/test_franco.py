@@ -1,8 +1,7 @@
 import pathlib
 import unittest
 
-from pytextprep import (Pipeline, arabic_to_franco, franco_to_arabic,
-                        suggest_franco)
+from pytextprep import Pipeline, arabic_to_franco, franco_to_arabic
 from pytextprep.steps.franco import ARABIC_WORDS, FRANCO_WORDS
 
 GOLD = pathlib.Path(__file__).parent / "data" / "franco_gold.tsv"
@@ -122,34 +121,6 @@ class TestSpellingCorrection(unittest.TestCase):
 
     def test_short_words_are_not_corrected(self):
         self.assertEqual(franco_to_arabic("zbt"), "زبت")
-
-    def test_suggest_first_is_most_likely(self):
-        self.assertEqual(suggest_franco("shokrn")[0], ("shokran", "شكرا"))
-        self.assertEqual(suggest_franco("mabrok")[0][1], "مبروك")
-
-    def test_suggest_known_word(self):
-        self.assertEqual(suggest_franco("keda"), [("keda", "كده")])
-
-    def test_suggest_stretched_word(self):
-        self.assertEqual(suggest_franco("shokraaaaan")[0][1], "شكرا")
-
-    def test_suggest_one_entry_per_arabic_word(self):
-        arabic = [a for _, a in suggest_franco("kwis", n=10)]
-        self.assertEqual(len(arabic), len(set(arabic)))
-
-    def test_suggest_respects_n(self):
-        self.assertLessEqual(len(suggest_franco("hamoot", n=2)), 2)
-
-    def test_suggest_nothing_close(self):
-        self.assertEqual(suggest_franco("xqxqxqxq"), [])
-
-    def test_suggest_custom_lexicon(self):
-        self.assertEqual(suggest_franco("kelma", lexicon={"kalma": "كلمة"}),
-                        [("kalma", "كلمة")])
-
-    def test_suggest_not_str(self):
-        with self.assertRaises(TypeError):
-            suggest_franco(None)
 
 
 class TestArabicToFranco(unittest.TestCase):

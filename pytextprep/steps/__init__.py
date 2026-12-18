@@ -18,7 +18,6 @@ from .filtering import (
 from .franco import (
     franco_to_arabic,
     arabic_to_franco,
-    suggest_franco,
 )
 
 from .tokenizer import (

@@ -27,8 +27,7 @@ So franco to Arabic works in layers, most trusted first.
 3. Spelling correction. A word that is still unknown is compared with every
    lexicon spelling using an edit distance that knows franco, so swapping a
    vowel or writing h for 7 costs little and adding a consonant costs a lot.
-   A close enough, unambiguous match is used. suggest_franco exposes the
-   same search as a "did you mean" list.
+   A close enough, unambiguous match is used.
 4. Character by character transliteration, a reasonable guess rather than
    a correct answer.
 
@@ -307,58 +306,6 @@ def _correct(word: str, lexicon: dict[str, str]) -> str | None:
     if lexicon is FRANCO_WORDS:
         return _default_correction(word)
     return _correct_uncached(word, lexicon)
-
-
-def suggest_franco(word: str, n: int = 3,
-                    lexicon: dict[str, str] | None = None,
-                    max_distance: float | None = None) -> list[tuple[str, str]]:
-    """Suggest the known franco words a misspelled word was probably meant as.
-
-    This is the "did you mean" list. Suggestions are ranked by a spelling
-    distance that knows franco: a swapped vowel, a dropped hamza or h written
-    for 7 cost little, while an extra consonant costs a lot. Stretched letters
-    are shrunk first, so "shokraaaaan" finds "shokran". Each Arabic word is
-    suggested once, under its closest spelling.
-
-    Args:
-        word: one franco word.
-        n: the most suggestions to return.
-        lexicon: franco spelling to Arabic word. Defaults to the shipped one.
-        max_distance: how far a suggestion may be. Defaults to a limit that
-            grows with the word, a little looser than the one franco_to_arabic
-            uses when it corrects on its own.
-
-    Returns:
-        (franco spelling, Arabic) pairs, closest first. Empty if nothing is
-        close. A word that is already known comes back as its only suggestion.
-
-    Raises:
-        TypeError: if word is not a str.
-
-    Example:
-        >>> suggest_franco("shokrn")[0]
-        ('shokran', 'شكرا')
-    """
-    if not isinstance(word, str):
-        raise TypeError(f"word must be a str, got {type(word).__name__}")
-    words = lexicon if lexicon is not None else FRANCO_WORDS
-    word = word.lower().strip()
-    if not word:
-        return []
-    if word in words:
-        return [(word, words[word])]
-
-    forms = _unstretch(word) or [word]
-    limit = max_distance if max_distance is not None else max(
-        _max_distance(forms[0]) + 0.2, 0.8)
-
-    best: dict[str, tuple[float, str, str]] = {}
-    for form in forms:
-        for candidate in _ranked_matches(form, words, limit):
-            arabic = candidate[2]
-            if arabic not in best or candidate < best[arabic]:
-                best[arabic] = candidate
-    return [(key, arabic) for _, key, arabic in sorted(best.values())[:n]]
 
 
 # --------------------------------------------------------------------------
