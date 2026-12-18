@@ -108,10 +108,16 @@ print(arabic.transform("أَهْلاً بِكُم في الـــمـعهد!!"))
 ### Example 4: Franco Arabic
 
 ```python
-from pytextprep import franco_to_arabic, arabic_to_franco
+from pytextprep import franco_to_arabic, arabic_to_franco, suggest_franco
 
-print(franco_to_arabic("ezzayak ya 3am"))   # إزيك يا عم
-print(arabic_to_franco("ازيك يا عم"))       # azyk ya 3m
+print(franco_to_arabic("ezzayak ya 3am"))        # إزيك يا عم
+print(franco_to_arabic("hamooooooot"))           # هموت    (stretched letters)
+print(franco_to_arabic("enta bthazeeeeeery"))    # انت بتهزري
+print(franco_to_arabic("shokrn gedan"))          # شكرا جدا (spelling corrected)
+print(suggest_franco("mabrok"))                  # [('mabrook', 'مبروك')]  did you mean
+
+print(arabic_to_franco("ازيك يا عم"))            # ezzayak ya 3am
+print(arabic_to_franco("ازيك يا عم", lexicon={})) # azyk ya 3m  (character map only)
 ```
 
 ### Pipeline features
@@ -166,7 +172,8 @@ pytextprep-project/
 │       ├── contractions_en.tsv
 │       ├── franco_to_ar.tsv
 │       ├── ar_to_franco.tsv
-│       └── franco_words.tsv
+│       ├── franco_words.tsv
+│       └── arabic_words.tsv
 ├── tests/
 ├── README.md
 └── LICENSE
@@ -213,14 +220,15 @@ All functions take a `str` as the first argument. Any other type raises `TypeErr
 | `expand_contractions` | `text` | `"Don't worry, I'm here"` → `"Do not worry, I am here"` | `test_filtering` |
 | `stem` | `text` | `"ponies relational"` → `"poni relat"` | `test_stemming` |
 | `normalize_arabic` | `text`, `taa_marbuta=True` | `"مُحَمَّدٌ"` → `"محمد"` | `test_arabic` |
-| `franco_to_arabic` | `text`, `lexicon=None`, `table=None`, `vowels="short"` | `"ezzayak ya 3am"` → `"إزيك يا عم"` | `test_franco` |
-| `arabic_to_franco` | `text`, `table=None` | `"ازيك يا عم"` → `"azyk ya 3m"` | `test_franco` |
+| `franco_to_arabic` | `text`, `lexicon=None`, `table=None`, `vowels="short"`, `correct=True` | `"ezzayak ya 3am"` → `"إزيك يا عم"`, `"hamooooot"` → `"هموت"` | `test_franco` |
+| `arabic_to_franco` | `text`, `table=None`, `lexicon=None` | `"ازيك يا عم"` → `"ezzayak ya 3am"` | `test_franco` |
+| `suggest_franco` | `word`, `n=3`, `lexicon=None`, `max_distance=None` | `"shokrn"` → `[("shokran", "شكرا")]` | `test_franco` |
 | `Pipeline` | `steps` | see Example 2 | `test_pipeline` |
 | `Pipeline.transform` | `text`, `return_tokens=False` | see Example 2 | `test_pipeline` |
 | `Pipeline.transform_batch` | `texts`, `return_tokens=False` | `["A", "", "B"]` → `["a", "", "b"]` | `test_pipeline` |
 | `register_step`, `get_step`, `available_steps` | `name` | see "Adding your own step" | `test_pipeline` |
 
-`word_tokenize`, `sent_tokenize` and `is_emoji` return lists or booleans, so they are plain functions and not pipeline steps. Use `transform(text, return_tokens=True)` to get tokens from a pipeline.
+`word_tokenize`, `sent_tokenize`, `suggest_franco` and `is_emoji` return lists or booleans, so they are plain functions and not pipeline steps. Use `transform(text, return_tokens=True)` to get tokens from a pipeline.
 
 ## License
 

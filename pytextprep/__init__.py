@@ -21,5 +21,6 @@ from .steps import (
     normalize_arabic,
     remove_digits,
     franco_to_arabic,
-    arabic_to_franco
+    arabic_to_franco,
+    suggest_franco,
 )
